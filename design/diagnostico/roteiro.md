@@ -2,6 +2,8 @@
 
 Roteiro prático para o Lucas executar o fluxo com a própria conta e registrar evidências visuais para a auditoria heurística.
 
+> **Nome do app:** o Carteira Digital de Trânsito (CDT) foi renomeado para **CNH do Brasil**. Algumas telas ainda trazem o texto antigo "aplicativo CDT" (ver P-21). O roteiro abaixo mantém o nome antigo, usado no texto original; os passos continuam válidos.
+
 ## Regras de execução e privacidade
 
 - **Execução manual:** somente o Lucas executa o fluxo no próprio aparelho e navegador. Nenhuma ferramenta automatiza login, senha ou acesso à conta gov.br.
@@ -77,3 +79,29 @@ Pré-requisito oficial do Detran-PR: IPVA, licenciamento anual e eventuais multa
 1. Conferir se todos os arquivos em `design/screenshots/diagnostico/` estão com dados pessoais cobertos.
 2. Conferir a numeração sequencial `NN-descricao.png`.
 3. Registrar cada problema encontrado em [problemas.md](problemas.md), preenchendo passo, print, heurística de Nielsen, severidade e evidência.
+
+## Execução 2026-12-01
+
+Execução manual no iPhone pessoal (app CNH do Brasil) e no site do Detran-PR pelo navegador. Prints salvos em `design/screenshots/diagnostico/` com dados pessoais cobertos.
+
+### Rodou
+
+- **Passo 07:** tela inicial autenticada, com os quatro módulos. O app já estava configurado (ver "Não rodou").
+- **Passo 08:** tela Condutor. Só há "Primeira Habilitação" e "Credencial de Estacionamento"; não há caminho para incluir CNH já emitida (P-22).
+- **Passo 11:** lista de veículos com o CRLV-e compartilhado abaixo do bloco "adicionar CRLV" (P-23).
+- **Passo 12:** formulário com RENAVAM e código de segurança do CRV (P-11).
+- **Passo 13:** ao abrir o CRLV-e compartilhado, o app exigiu cadastrar uma segunda chave de 4 dígitos (13a, P-24). Depois, detalhe do veículo (13b) e CRLV-e aberto (13). A emissão não falhou.
+- **Passo 14:** o menu do CRLV-e tem só "Exportar" e "Remover compartilhamento" (P-25). A ação "Compartilhar" não aparece, então o compartilhamento não foi feito.
+- **Passos 17a a 17d (Alternativa B):** banner de cookies com dois campos pré-marcados (P-26); o banner reaparece no subdomínio (P-27); o CRLV-e só aparece na busca (P-28); o serviço pede CPF logo na entrada (P-29).
+
+### Não rodou
+
+- **Bloco 1 (passos 01 a 06):** o app já estava configurado e abriu direto em "Inserir chave de acesso". Não houve recuperação de acesso gov.br. P-01 a P-04 não foram verificados.
+- **Passos 09 e 10:** o responsável ainda não tem CNH, então a validação e a chave da CNH-e não se aplicam. P-05 a P-10 não foram verificados nesta execução.
+- **Passo 18:** a jornada no Detran-PR parou na tela de CPF (17d). Não houve geração de PDF.
+- **Alternativa A (passos 15 e 16) e Alternativa C (passo 19):** não constam nesta execução; pendentes.
+
+### Não reproduzido
+
+- **P-12 e P-13:** a emissão do CRLV-e funcionou e não apareceu mensagem de erro. O resultado não confirma nem descarta o relatório oficial.
+- **P-15, P-16, P-17 e P-19:** o passo foi executado (ou em parte), mas o problema não apareceu. Detalhes na coluna `print` de [problemas.md](problemas.md).
